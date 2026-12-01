@@ -17,6 +17,7 @@ Welcome to the **Antigravity Operator Guide**. This repository is designed for h
 - Do not treat roadmap items as bounded Work Packages.
 - If exact file touch points, stop conditions, gate category, and proof requirements are missing, draft PLAN ONLY.
 - Do not draft EXECUTE/VERIFY until a prior PLAN ONLY has discovered the exact execution surface.
+- Verified `EXECUTE/VERIFY` completion reports may embed a bounded `COMMIT` Red-Gate approval menu directly, and verified `COMMIT` reports may embed a bounded `PUSH` Red-Gate approval menu directly—eliminating redundant standalone `PLAN` turns while keeping `COMMIT` and `PUSH` strictly separate human-authorized gates.
 - Large PLAN ONLY packets are allowed.
 - Large EXECUTE/VERIFY packets are dangerous unless docs-only and non-runtime.
 - If the user says quota-aware, reduce scope and split work; do not just make the prompt shorter.

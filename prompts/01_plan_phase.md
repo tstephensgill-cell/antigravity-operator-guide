@@ -17,9 +17,9 @@ Limits:
 - An architecture plan is NOT execution approval. Produce a real Gate Map.
 - A roadmap item is NOT a bounded Work Package.
 - Gate Map is NOT a roadmap.
-- Real Gate Map fields must include: GateCategory, AllowedFiles, ForbiddenFiles, ForbiddenActions, StopConditions, VerificationCommands, RedGateRequired, HumanApprovalRequired, AutoContinueAllowed.
+- Real Gate Map / WP Lease fields must include: GateCategory, AllowedFiles, ForbiddenFiles, ForbiddenActions, StopConditions, VerificationCommands, RedGateRequired, HumanApprovalRequired, AutoContinueAllowed (plus capability allocation from `capability_catalog.json` when using Agent Zoo).
 - Ensure risk domains are NOT bundled into a single Work Package unless explicitly approved as an emergency batch.
-- Determine if frontend runtime/Anti-run localhost smoke proof is required. Human manual smoke is only needed if the user explicitly chooses to test personally.
+- Determine appropriate mechanical verification (tests, CLI checks, or runtime smoke proof where applicable to the target project).
 - Identify exact file touch points to establish Execution Surface Lock.
 - If exact file touch points, insertion points, stop conditions, and proof requirements are missing, remain in PLAN ONLY.
 
