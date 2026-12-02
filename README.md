@@ -23,8 +23,26 @@ Welcome to the **Antigravity Operator Guide**. This repository is designed for h
 - If the user says quota-aware, reduce scope and split work; do not just make the prompt shorter.
 
 ## Anti OS Core Model
-Anti is not a normal multi-agent system. Anti is closer to a dispatcher-controlled execution microkernel with stateless/single-purpose worker nodes and layered verification gates.
-Core distinctions:
+**Anti is the intelligence; Anti OS is the body it operates within.** Anti OS is a project-agnostic operating environment designed to enhance Anti rather than fight or micromanage it: governance enhances autonomy and stays invisible by default, `PLAN` is an enabler (not a restriction), and progressive disclosure keeps context compact while strictly separating global OS knowledge from project-specific knowledge.
+
+### Established Working Relationship
+- **Human:** Owner, architectural direction, and sole approval authority.
+- **ChatGPT (External Reviewer):** Planning collaborator, drift detector, and prompt preparation (never approval, routing, or verification authority).
+- **Anti:** Technical planner, coordinator, and executor within approved boundaries.
+
+### Dual-Mode Authorization Lifecycle
+- **When `runtimeEnforcement=VERIFIED_ACTIVE` (Native Hooks Active):** Collaborative `PLAN` (preserving opportunity for external review) + `zoo_allocator.py --plan-wp` → a **single human-readable native `force_ask` prompt** (`lease_loader.py --activate-wp`) replaces conversational `EXECUTE` approval. Rejecting returns cleanly to `PLAN`; approving authorizes continuous `EXECUTE` + mechanical `VERIFY` (including `python -B` checks and inline Zoo workflows) with no further routine prompts.
+- **When `runtimeEnforcement=STAGED_OR_UNVERIFIED` (Plugin Intentionally Disabled):** Conversational numbered approval menus and `safe_exec.py` remain the active boundary.
+
+### Coordinator & Advisory Zoo Capabilities
+Anti coordinates deterministic engines and specialist workers directly—using `DIRECT_ANTI` whenever specialist delegation adds no value:
+- **Deterministic First:** Prefer `VERIFIED_DETERMINISTIC` engines (`CAP-ZOO-PLAN-AUDITOR`, `CAP-ZOO-DIFF-AUDITOR`, `CAP-LEASE-LOADER`, `CAP-RUNTIME-DEPLOYER`) where reasoning is unnecessary.
+- **`ZooSelector` (`CAP-ZOO-SELECTOR`):** Planning-time advisory only; recommends capabilities from compact summaries and holds zero execution or approval authority.
+- **`ZooDriftAnalyst` (`CAP-ZOO-DRIFT-ANALYST`):** Read-only OS maintenance analyst classifying bounded hook/drift packets.
+- **`drift-recovery` Skill:** In-stage self-correction for ordinary drift (with an inline `Drift Incident Note` fallback when persistent logs are out of scope); immediate `STOP` and escalation on unauthorized Red-Gate attempts.
+- **Staged Governance on Learning & Skills:** Skills and accumulated learning remain subject to staged approval.
+
+Core worker distinctions:
 - Workers do not decide their own tasks.
 - Workers do not plan independently.
 - Workers do not spawn other workers.
